@@ -1,12 +1,12 @@
 use std::collections::HashSet;
 
 #[derive(Debug, Default)]
-pub struct Difference {
-    first_only: Vec<&str>,
-    second_only: Vec<&str>,
+pub struct Difference<'f, 's> {
+    first_only: Vec<&'f str>,
+    second_only: Vec<&'s str>,
 }
 
-pub fn find_difference(sentence1: &str, sentence2: &str) -> Difference {
+pub fn find_difference<'f, 's>(sentence1: &'f str, sentence2: &'s str) -> Difference<'f, 's> {
     let sentence_1_words: HashSet<&str> = sentence1.split(" ").collect();
     let sentence_2_words: HashSet<&str> = sentence2.split(" ").collect();
 
