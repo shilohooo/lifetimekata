@@ -1,12 +1,13 @@
 use std::collections::HashSet;
 
-struct UniqueWords<'a> {
-    sentence: &'a str,
-    unique_words: Vec<&'a str>,
+/// 用静态生命周期表示一直存活到程序结束运行
+struct UniqueWords {
+    sentence: &'static str,
+    unique_words: Vec<&'static str>,
 }
 
-impl<'a> UniqueWords<'a> {
-    fn new(sentence: &'a str) -> UniqueWords<'a> {
+impl UniqueWords {
+    fn new(sentence: &'static str) -> UniqueWords {
         let unique_words = sentence
             .split(' ')
             .collect::<HashSet<_>>()
@@ -19,7 +20,8 @@ impl<'a> UniqueWords<'a> {
         }
     }
 
-    fn get_sorted_words<'b>(&'b self) -> Vec<&'a str> {
+    /// '_ 隐式生命周期，输出引用的生命周期将自动被赋予与 self 相同的生命周期
+    fn get_sorted_words(&'_ self) -> Vec<&str> {
         let mut unique_words = self.unique_words.clone();
         unique_words.sort();
         unique_words
