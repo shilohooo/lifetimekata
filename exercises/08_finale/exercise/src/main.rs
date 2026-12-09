@@ -37,6 +37,8 @@ impl<'a> Matcher<'a> {
 
     /// This should take a string, and return a vector of tokens, and the corresponding part
     /// of the given string. For examples, see the test cases below.
+    /// string 参数是一次性方法调用传入的临时变量，生命周期不需要过长
+    /// 返回值里面的内容来自 self 借用，借用用完了，返回值也不用存活了
     #[require_lifetimes]
     fn match_string<'b, 'c>(&'b mut self, string: &'c str) -> Vec<(&'b MatcherToken<'a>, &'c str)> {
         todo!()
@@ -58,11 +60,12 @@ mod test {
         assert_eq!(matcher.most_tokens_matched, 0);
 
         {
-            let candidate1 = "abcge".to_string();
-            let result = matcher.match_string(&candidate1);
+            let candidate1 = "abcge".to_string(); // 'c 生命周期开始
+            let result = matcher.match_string(&candidate1); // 'b 生命周期开始
             assert_eq!(result, vec![(&MatcherToken::RawText("abc"), "abc"),]);
+            // 'b 生命周期结束
             assert_eq!(matcher.most_tokens_matched, 1);
-        }
+        } // 'c 生命周期结束
 
         {
             // Change 'e' to '💪' if you want to test unicode.
